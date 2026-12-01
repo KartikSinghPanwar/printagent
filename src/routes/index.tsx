@@ -1,6 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check, ChevronRight, Printer, RotateCcw } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ChevronRight,
+  LoaderCircle,
+  Printer,
+  RotateCcw,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +43,8 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [demoState, setDemoState] = useState<DemoState>("pending");
-  const [inquiryNotice, setInquiryNotice] = useState("");
+  const [inquiryStatus, setInquiryStatus] = useState<"idle" | "submitting" | "sent">("idle");
+  const [inquiryError, setInquiryError] = useState("");
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -64,9 +72,47 @@ function HomePage() {
     setDemoState("pending");
   }
 
-  function holdInquiry(event: FormEvent<HTMLFormElement>) {
+  async function handleInquirySubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setInquiryNotice("Messages are not being sent from this form yet.");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const shopName = String(formData.get("shop_name") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name || !phone || !message) {
+      setInquiryError("Please complete your name, phone number, and message.");
+      return;
+    }
+
+    const client = getSupabaseClient();
+    if (!client) {
+      setInquiryError("Inquiry sending is temporarily unavailable. Please try again.");
+      return;
+    }
+
+    setInquiryError("");
+    setInquiryStatus("submitting");
+    try {
+      const { error } = await client.from("contact_inquiries").insert({
+        name,
+        phone,
+        shop_name: shopName || null,
+        message,
+      });
+      if (error) throw error;
+      form.reset();
+      setInquiryStatus("sent");
+    } catch {
+      setInquiryError("We couldn’t send your inquiry. Please try again.");
+      setInquiryStatus("idle");
+    }
+  }
+
+  function startAnotherInquiry() {
+    setInquiryError("");
+    setInquiryStatus("idle");
   }
 
   const accountPath = isAuthenticated ? "/dashboard" : "/login";
@@ -484,61 +530,104 @@ function HomePage() {
               </ul>
             </div>
             <div className="bg-card p-6 sm:p-9">
-              <form className="space-y-4" onSubmit={holdInquiry}>
-                <div>
-                  <Label htmlFor="inquiry-name">Your Name</Label>
-                  <Input
-                    id="inquiry-name"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    className="mt-1.5 bg-background"
-                  />
+              {inquiryStatus === "sent" ? (
+                <div className="space-y-5" role="status" aria-live="polite">
+                  <div className="flex items-start gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-foreground">
+                      <Check className="size-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-semibold">Message received</p>
+                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                        Thanks for reaching out. Your inquiry has been sent.
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="link"
+                    onClick={startAnotherInquiry}
+                    className="h-auto px-0 py-1 text-sm"
+                  >
+                    Send another message
+                  </Button>
                 </div>
-                <div>
-                  <Label htmlFor="inquiry-phone">Phone / WhatsApp Number</Label>
-                  <Input
-                    id="inquiry-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    className="mt-1.5 bg-background"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="inquiry-shop">
-                    Shop Name &amp; City{" "}
-                    <span className="font-normal text-muted-foreground">(optional)</span>
-                  </Label>
-                  <Input
-                    id="inquiry-shop"
-                    name="shop_name"
-                    autoComplete="organization"
-                    className="mt-1.5 bg-background"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="inquiry-message">Message / Question</Label>
-                  <Textarea
-                    id="inquiry-message"
-                    name="message"
-                    required
-                    rows={3}
-                    className="mt-1.5 bg-background"
-                  />
-                </div>
-                <Button type="submit" disabled className="h-11 w-full justify-between px-4">
-                  Send Inquiry <ArrowRight className="size-4" />
-                </Button>
-                <p
-                  className="min-h-5 text-xs leading-5 text-muted-foreground"
-                  role="status"
-                  aria-live="polite"
+              ) : (
+                <form
+                  className="space-y-4"
+                  onSubmit={(event) => void handleInquirySubmit(event)}
+                  aria-busy={inquiryStatus === "submitting"}
                 >
-                  {inquiryNotice || "Inquiry sending is not available yet."}
-                </p>
-              </form>
+                  <div>
+                    <Label htmlFor="inquiry-name">Your Name</Label>
+                    <Input
+                      id="inquiry-name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      disabled={inquiryStatus === "submitting"}
+                      className="mt-1.5 bg-background"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="inquiry-phone">Phone / WhatsApp Number</Label>
+                    <Input
+                      id="inquiry-phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      required
+                      disabled={inquiryStatus === "submitting"}
+                      className="mt-1.5 bg-background"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="inquiry-shop">
+                      Shop Name &amp; City{" "}
+                      <span className="font-normal text-muted-foreground">(optional)</span>
+                    </Label>
+                    <Input
+                      id="inquiry-shop"
+                      name="shop_name"
+                      autoComplete="organization"
+                      disabled={inquiryStatus === "submitting"}
+                      className="mt-1.5 bg-background"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="inquiry-message">Message / Question</Label>
+                    <Textarea
+                      id="inquiry-message"
+                      name="message"
+                      required
+                      rows={3}
+                      disabled={inquiryStatus === "submitting"}
+                      className="mt-1.5 bg-background"
+                    />
+                  </div>
+                  {inquiryError ? (
+                    <p className="text-sm text-destructive" role="alert">
+                      {inquiryError}
+                    </p>
+                  ) : null}
+                  <Button
+                    type="submit"
+                    disabled={inquiryStatus === "submitting"}
+                    className="h-11 w-full justify-between px-4"
+                  >
+                    {inquiryStatus === "submitting" ? (
+                      <>
+                        Sending inquiry…
+                        <LoaderCircle className="size-4 animate-spin" />
+                      </>
+                    ) : (
+                      <>
+                        Send Inquiry <ArrowRight className="size-4" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+              )}
             </div>
           </div>
         </div>
