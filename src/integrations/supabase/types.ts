@@ -31,6 +31,7 @@ export type Database = {
           total_pages: number
           total_price: number
         }
+        ComputedFields: never
         Insert: {
           copies?: number
           created_at?: string | null
@@ -89,6 +90,7 @@ export type Database = {
           shop_code: string
           shop_name: string
         }
+        ComputedFields: never
         Insert: {
           agent_last_seen?: string | null
           area: string
