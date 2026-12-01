@@ -61,12 +61,12 @@ type ShopState = "loading" | "ready" | "offline" | "connection" | "error";
 export const Route = createFileRoute("/s/$shopCode")({
   head: () => ({
     meta: [
-      { title: "Place a Print Order | CounterPrint" },
+      { title: "Place a Print Order | PrintAgent" },
       {
         name: "description",
         content: "Upload a file and place a print order at your local counter.",
       },
-      { property: "og:title", content: "Place a Print Order | CounterPrint" },
+      { property: "og:title", content: "Place a Print Order | PrintAgent" },
       {
         property: "og:description",
         content: "Prepare and price a print order for collection at the counter.",
@@ -344,7 +344,7 @@ function CustomerPrintPage() {
             <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
               <Printer className="size-5" aria-hidden="true" />
             </span>
-            CounterPrint
+            PrintAgent
           </div>
           <div
             className={`flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs ${isExpired ? "border-destructive/30 bg-destructive/10 text-destructive" : "border-border bg-card text-muted-foreground"}`}

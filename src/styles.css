@@ -173,4 +173,28 @@
     color: var(--color-foreground);
     font-family: var(--font-body);
   }
+
+.home-page {
+  --background: oklch(0.976070 0.004116 91.446);
+  --foreground: oklch(0.190839 0.001983 106.586);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.190839 0.001983 106.586);
+  --primary: oklch(0.190839 0.001983 106.586);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.005 90);
+  --secondary-foreground: oklch(0.190839 0.001983 106.586);
+  --muted: oklch(0.95 0.005 90);
+  --muted-foreground: oklch(0.467831 0.008329 88.701);
+  --accent: oklch(0.94 0.006 90);
+  --accent-foreground: oklch(0.190839 0.001983 106.586);
+  --border: oklch(0.913456 0.008712 84.574);
+  --input: oklch(0.913456 0.008712 84.574);
+  --ring: oklch(0.467831 0.008329 88.701);
+  --success: oklch(0.527299 0.137103 150.069);
+  --success-foreground: oklch(1 0 0);
+}
+
+.home-page .tracking-tight {
+  letter-spacing: 0;
+}
 }

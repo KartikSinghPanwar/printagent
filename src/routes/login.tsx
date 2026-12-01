@@ -11,9 +11,9 @@ export const Route = createFileRoute("/login")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Shopkeeper Sign In | CounterPrint" },
+      { title: "Shopkeeper Sign In | PrintAgent" },
       { name: "description", content: "Sign in to manage your print shop's live order queue." },
-      { property: "og:title", content: "Shopkeeper Sign In | CounterPrint" },
+      { property: "og:title", content: "Shopkeeper Sign In | PrintAgent" },
       { property: "og:description", content: "Sign in to manage your print shop's live order queue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -62,7 +62,7 @@ function LoginPage() {
       <div className="w-full max-w-md">
         <div className="mb-7 flex items-center justify-center gap-2 text-sm font-bold tracking-wide">
           <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Printer className="size-5" /></span>
-          CounterPrint
+          PrintAgent
         </div>
         <section className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Shopkeeper access</p>

@@ -1,5 +1,12 @@
 # Implementation roadmap
 
+- [x] Rename visible brand references to PrintAgent without changing existing shop workflows.
+- [x] Replace the root redirect with a public PrintAgent home page and interactive queue preview.
+- [ ] Connect the public inquiry form to `contact_inquiries` only if the user approves the data-access exception.
+- [x] Verify home-page rendering and mobile/desktop overflow, then check metadata and build diagnostics.
+  - Home page title/description are defined in the TanStack route because this project has no `index.html`; other route branding now reads PrintAgent.
+  - Browser confirmed the interactive print demo completes and replays, the FAQ/contact links work, and page width matches the viewport at 390px, 635px, and 1280px.
+  - All 8 tests pass; ESLint, Prettier, diff whitespace, and preview build checks pass.
 - [x] Build the customer order flow, PDF preparation, page-range and pricing rules.
 - [x] Use account-only shopkeeper sign-in; no additional profile data is needed.
 - [x] Add the protected live shop queue, realtime updates, order actions, and daily completed summary.

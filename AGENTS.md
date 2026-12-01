@@ -31,3 +31,4 @@ use the editor.
 
 ## App architecture
 - Use the generated Supabase client for the user's existing project and limit reads/writes to the existing `shops`, `print_jobs`, and `print-files` resources, preserving their schema and private storage boundary.
+- Keep the public PrintAgent home page in the root TanStack route; retain sign-in, shop queue, and customer ordering in their existing routes so public discovery stays separate from shop workflows.

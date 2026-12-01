@@ -82,9 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CounterPrint | Print orders and shop queue" },
+      { title: "PrintAgent | Print orders and shop queue" },
       { name: "description", content: "Send print orders to a local counter and manage the live shop queue." },
-      { property: "og:title", content: "CounterPrint | Print orders and shop queue" },
+      { property: "og:title", content: "PrintAgent | Print orders and shop queue" },
       { property: "og:description", content: "Send print orders to a local counter and manage the live shop queue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

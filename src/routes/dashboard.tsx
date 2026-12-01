@@ -57,9 +57,9 @@ export const Route = createFileRoute("/dashboard")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Live Print Queue | CounterPrint" },
+      { title: "Live Print Queue | PrintAgent" },
       { name: "description", content: "Manage incoming print orders and track today's completed jobs." },
-      { property: "og:title", content: "Live Print Queue | CounterPrint" },
+      { property: "og:title", content: "Live Print Queue | PrintAgent" },
       { property: "og:description", content: "Manage incoming print orders and track today's completed jobs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
