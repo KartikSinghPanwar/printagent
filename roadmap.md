@@ -2,7 +2,11 @@
 
 - [x] Rename visible brand references to PrintAgent without changing existing shop workflows.
 - [x] Replace the root redirect with a public PrintAgent home page and interactive queue preview.
-- [ ] Connect the public inquiry form to `contact_inquiries` only if the user approves the data-access exception.
+- [x] Connect the public inquiry form to `contact_inquiries` after the user approved insert-only access.
+  - The form uses the generated client and inserts without reading back; no database policy was changed.
+  - A unique browser test inquiry was confirmed in the table, then removed by its ID; a follow-up query confirmed it is gone.
+  - Owners can review submissions in More → Database → `contact_inquiries`; the app does not read them because public SELECT remains denied.
+  - Owner email is not configured because the project has no verified sender domain.
 - [x] Verify home-page rendering and mobile/desktop overflow, then check metadata and build diagnostics.
   - Home page title/description are defined in the TanStack route because this project has no `index.html`; other route branding now reads PrintAgent.
   - Browser confirmed the interactive print demo completes and replays, the FAQ/contact links work, and page width matches the viewport at 390px, 635px, and 1280px.
