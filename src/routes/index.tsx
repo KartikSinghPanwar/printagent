@@ -1,13 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  Check,
-  ChevronRight,
-  LoaderCircle,
-  Printer,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronRight, LoaderCircle, Printer, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
