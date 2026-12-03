@@ -72,6 +72,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-agent-online: var(--agent-online);
+  --color-agent-online-foreground: var(--agent-online-foreground);
+  --color-agent-offline: var(--agent-offline);
+  --color-agent-offline-foreground: var(--agent-offline-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --font-sans: var(--font-body);
@@ -103,6 +107,10 @@
   --ring: oklch(0.66 0.14 158);
   --success: oklch(0.64 0.15 151);
   --success-foreground: oklch(0.99 0.003 98);
+  --agent-online: oklch(0.879900 0.149514 127.899);
+  --agent-online-foreground: oklch(0.250241 0.066976 133.022);
+  --agent-offline: oklch(0.579650 0.210080 27.068);
+  --agent-offline-foreground: oklch(1 0 0);
   --warning: oklch(0.76 0.15 73);
   --warning-foreground: oklch(0.24 0.02 255);
   --chart-1: oklch(0.65 0.16 150);
@@ -143,6 +151,10 @@
   --ring: oklch(0.73 0.15 150);
   --success: oklch(0.73 0.15 150);
   --success-foreground: oklch(0.2 0.014 255);
+  --agent-online: oklch(0.879900 0.149514 127.899);
+  --agent-online-foreground: oklch(0.250241 0.066976 133.022);
+  --agent-offline: oklch(0.579650 0.210080 27.068);
+  --agent-offline-foreground: oklch(1 0 0);
   --warning: oklch(0.79 0.15 73);
   --warning-foreground: oklch(0.2 0.014 255);
   --chart-1: oklch(0.73 0.15 150);

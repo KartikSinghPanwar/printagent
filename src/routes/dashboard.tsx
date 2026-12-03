@@ -283,8 +283,11 @@ function ShopDashboard() {
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Printer className="size-5" /></span>
             <div className="min-w-0">
               <p className="truncate text-lg font-bold">{shop.shop_name}</p>
-              <Badge variant={agentOnline ? "default" : "destructive"} className="mt-1 gap-1.5">
-                <span className={`size-1.5 rounded-full ${agentOnline ? "bg-primary-foreground" : "bg-destructive-foreground"}`} />
+              <Badge
+                variant={agentOnline ? "default" : "destructive"}
+                className={`mt-1 gap-1.5 ${agentOnline ? "bg-agent-online text-agent-online-foreground hover:bg-agent-online" : "bg-agent-offline text-agent-offline-foreground hover:bg-agent-offline"}`}
+              >
+                <span className={`size-1.5 rounded-full ${agentOnline ? "bg-agent-online-foreground" : "bg-agent-offline-foreground"}`} />
                 {agentOnline ? "Agent Online" : "Agent Offline"}
               </Badge>
             </div>
