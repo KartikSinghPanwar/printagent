@@ -17,6 +17,7 @@ export const Route = createFileRoute("/login")({
       { property: "og:description", content: "Sign in to manage your print shop's live order queue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   beforeLoad: async () => {

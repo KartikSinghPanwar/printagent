@@ -63,6 +63,7 @@ export const Route = createFileRoute("/dashboard")({
       { property: "og:description", content: "Manage incoming print orders and track today's completed jobs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   beforeLoad: async () => {

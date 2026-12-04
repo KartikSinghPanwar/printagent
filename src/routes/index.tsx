@@ -14,20 +14,49 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "PrintAgent | Print orders without WhatsApp chaos" },
+      { title: "PrintAgent — QR-Based Print Shop Automation Software India" },
       {
         name: "description",
         content:
-          "A simpler print counter: customers scan your QR, upload files, receive a token, and you print from one live queue.",
+          "Automate your print shop with QR-based PDF & image uploads, 1-click dashboard approval, and silent Windows background printing. No WhatsApp file sharing needed.",
       },
-      { property: "og:title", content: "PrintAgent | Print orders without WhatsApp chaos" },
+      { property: "og:title", content: "PrintAgent — QR-Based Print Shop Automation Software India" },
       {
         property: "og:description",
         content:
-          "Customers scan your counter QR, upload files, and get a token. You print once from a live shop queue.",
+          "Automate your print shop with QR-based PDF & image uploads, 1-click dashboard approval, and silent Windows background printing. No WhatsApp file sharing needed.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://printagent.harshraghuvanshi.pro/" },
+      { property: "og:image", content: "https://printagent.harshraghuvanshi.pro/og-printagent.jpg" },
+      { property: "og:image:alt", content: "PrintAgent homepage showing QR-based print ordering and the live print queue." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "PrintAgent — QR-Based Print Shop Automation Software India" },
+      {
+        name: "twitter:description",
+        content:
+          "Automate your print shop with QR-based PDF & image uploads, 1-click dashboard approval, and silent Windows background printing. No WhatsApp file sharing needed.",
+      },
+      { name: "twitter:image", content: "https://printagent.harshraghuvanshi.pro/og-printagent.jpg" },
+      { name: "twitter:image:alt", content: "PrintAgent homepage showing QR-based print ordering and the live print queue." },
+    ],
+    links: [{ rel: "canonical", href: "https://printagent.harshraghuvanshi.pro/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "PrintAgent",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Windows, Web",
+          url: "https://printagent.harshraghuvanshi.pro/",
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+          },
+        }),
+      },
     ],
   }),
   component: HomePage,

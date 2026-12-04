@@ -73,6 +73,7 @@ export const Route = createFileRoute("/s/$shopCode")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: CustomerPrintPage,

@@ -1,14 +1,36 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /s/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /s/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /s/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /s/
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /admin
+Disallow: /s/
+
+Sitemap: https://printagent.harshraghuvanshi.pro/sitemap.xml
