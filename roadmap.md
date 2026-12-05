@@ -23,5 +23,8 @@
 - [ ] Restrict who can read `print_jobs`: the publishable key alone returns every job in every shop (HTTP 200 with rows), including file paths. The `print-files` bucket itself is private (public read returns HTTP 400). The validated SQL was not applied because the user requested leaving RLS unchanged.
   - Fix written and validated: `/mnt/documents/lock-down-print-orders.sql`. Run it in the Supabase SQL Editor. I cannot apply it from here — this project has no Lovable Cloud backend and no secret key, so `lovable supabase query` refuses.
   - Validated on a throwaway PostgreSQL 17 cluster with the same tables, roles and `auth.uid()`: before the fix an anonymous visitor read 2 of 2 orders; after it, 0. Anonymous customers can still place orders, each owner sees only their own shop's jobs (rival file invisible, stranger sees 0), owners can update status, and the shop lookup still works.
-- [ ] Complete technical and on-page SEO for `https://printagent.harshraghuvanshi.pro/` without changing the existing UI or shop workflows.
-  - Add exact homepage metadata, canonical/social tags, SoftwareApplication JSON-LD, route-specific noindex tags, crawler exclusions, and a homepage-only sitemap; verify headings and accessible icon labels.
+- [x] Complete technical and on-page SEO for `https://printagent.harshraghuvanshi.pro/` without changing the existing UI or shop workflows.
+  - TanStack route metadata supplies the requested title, description, canonical/social tags, and SoftwareApplication JSON-LD; no `index.html` exists in this app.
+  - `/dashboard`, `/login`, and `/s/:shopCode` return `noindex, nofollow`; `robots.txt` exclusions and the homepage-only sitemap were validated.
+  - Browser confirmed one homepage H1, no unlabeled content images, decorative SVGs hidden from assistive technology, and a 1200×630 share image. All 8 tests pass and preview build is OK.
+  - SEO metadata uses the requested custom domain, which is not listed as connected to this project; serving the custom URL remains unverified.
